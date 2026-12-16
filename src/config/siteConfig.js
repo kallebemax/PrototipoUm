@@ -15,7 +15,8 @@ export const siteConfig = reactive({
   },
 
   theme: {
-    primary: '#BD2C4B',
+    primary: 'linear-gradient(135deg, rgb(0, 100, 45), rgb(0, 35, 18), rgb(0, 41, 20))',
+
     primaryDark: '#0B1511',
     secondary: '#A88955',
     accent: '#D5C5A3',
@@ -25,8 +26,8 @@ export const siteConfig = reactive({
   },
 
   hero: {
-    eyebrow: 'Advocacia Claudecir Mariano | Direito do Trabalho e Direito Penal',
-    title: 'Atuação jurídica em Direito do Trabalho e Direito Penal, com atenção às particularidades de cada caso.',
+    eyebrow: '',
+    title: 'Advocacia Claudecir Mariano | Direito do Trabalho e Direito Penal',
     highlight: 'defesa dos seus direitos e orientação jurídica',
     subtitle: 'Claudecir Mariano é advogado inscrito na OAB/PR 96.636, com atuação em Direito do Trabalho e Direito Penal, em Londrina/PR.',
     video: '',

@@ -13,9 +13,10 @@
   "dependencies": {
     "@fontsource/roboto": "5.2.5",
     "@mdi/font": "7.4.47",
-    "gsap": "^3.15.0",
+    "gsap": "^3.15.1",
     "leaflet": "^1.9.4",
     "swiper": "^11.2.10",
+    "vanilla-tilt": "^1.8.1",
     "vue": "^3.5.13",
     "vuetify": "^3.8.1"
   },
