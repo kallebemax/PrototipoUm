@@ -218,11 +218,7 @@
 <template>
   <div ref="root" class="bio-page" @pointermove="trackSpot">
     <div aria-hidden="true" class="bio-progress"><span /></div>
-    <div aria-hidden="true" class="bio-orbs">
-      <span class="orb orb-a"><i /></span>
-      <span class="orb orb-b"><i /></span>
-      <span class="orb orb-c"><i /></span>
-    </div>
+    
 
     <a class="skip-link" href="#bio-content" @click.prevent="skipToContent">Pular para os contatos</a>
 
@@ -527,22 +523,22 @@
   border-radius: 12px;
   background: linear-gradient(110deg, var(--color-primary) 20%, var(--color-primary-dark) 50%, var(--color-primary) 80%);
   background-size: 220% 100%;
-  color: #fff;
+  color: rgb(0, 0, 0);
   box-shadow: 0 10px 26px color-mix(in srgb, var(--color-primary) 35%, transparent);
   overflow: hidden;
   animation: bio-flow 7s linear infinite;
   transition: box-shadow .25s;
 }
 .bio-primary-link::after { content: ''; position: absolute; inset: 0 auto 0 -60%; width: 40%; background: linear-gradient(100deg, transparent, #ffffff3d, transparent); transform: skewX(-20deg); animation: bio-shine 4.5s 2s ease-in-out infinite; pointer-events: none; }
-.bio-primary-link:hover { color: #fff; box-shadow: 0 16px 36px color-mix(in srgb, var(--color-primary) 50%, transparent); }
+.bio-primary-link:hover { color: #8e8e8e; box-shadow: 0 16px 36px color-mix(in srgb, var(--color-primary) 50%, transparent); }
 @keyframes bio-flow { to { background-position: -220% 0; } }
 @keyframes bio-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
-.bio-primary-icon { position: relative; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #ffffff40; border-radius: 50%; font-size: 1.65rem; flex-shrink: 0; }
+.bio-primary-icon { position: relative; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #00000040; border-radius: 50%; font-size: 1.65rem; flex-shrink: 0; }
 .bio-primary-icon::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid #ffffff90; animation: bio-pulse 2.4s ease-out infinite; }
 @keyframes bio-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
 .bio-primary-link>span:nth-child(2) { flex: 1; min-width: 0; }
 .bio-primary-link strong { display: block; font-size: .95rem; font-weight: 500; }
-.bio-primary-link small { display: block; color: #eadbdc; font-size: .73rem; margin-top: 2px; }
+.bio-primary-link small { display: block; color: #000000; font-size: .73rem; margin-top: 2px; }
 .bio-primary-link>i { font-size: 1.35rem; transition: transform .25s; }
 .bio-primary-link:hover>i { transform: translate(4px, -4px); }
 

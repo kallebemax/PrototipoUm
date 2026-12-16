@@ -13,6 +13,9 @@
   "dependencies": {
     "@fontsource/roboto": "5.2.5",
     "@mdi/font": "7.4.47",
+    "@tsparticles/engine": "^4.6.0",
+    "@tsparticles/slim": "^4.6.0",
+    "canvas-confetti": "^1.9.4",
     "gsap": "^3.15.1",
     "leaflet": "^1.9.4",
     "swiper": "^11.2.10",
