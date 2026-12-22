@@ -1,401 +1,312 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { A11y, Keyboard } from 'swiper/modules'
+import { gsap } from 'gsap'
+import 'swiper/css'
+import 'swiper/css/a11y'
 import { siteConfig as c } from '../config/siteConfig'
 
-const activeIndex = ref(Math.floor(c.team.length / 2))
-const track = ref(null)
-const cards = ref([])
-let scrollFrame
-let resizeObserver
-let resizeFrame
-let cardWidth = 0
-let gap = 24
-
-function measureTrack() {
-  const element = track.value
-  if (!element) return
-  const width = element.clientWidth
-  gap = width < 600 ? 16 : 24
-  cardWidth = width >= 960 ? (width - gap * 2) / 3 : width >= 600 ? width * .58 : width * .86
-  element.style.setProperty('--card-width', `${cardWidth}px`)
-  element.style.setProperty('--edge-space', `${Math.max(0, (width - cardWidth) / 2)}px`)
-  element.style.setProperty('--team-gap', `${gap}px`)
-  selectPerson(Math.min(activeIndex.value, Math.max(0, c.team.length - 1)), 'instant')
+const modules = [A11y, Keyboard]
+const a11y = {
+  prevSlideMessage: 'Profissional anterior',
+  nextSlideMessage: 'Próximo profissional',
+  slideLabelMessage: '{{index}} de {{slidesLength}}',
 }
 
-function registerCard(element, index) {
-  cards.value[index] = element
+const root = ref(null)
+const rail = ref(null)
+const swiper = shallowRef(null)
+const activeIndex = ref(0)
+const reduced = typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let ctx
+let observer
+
+const firstName = name => name.replace(/^(dra?\.?)\s+/i, '').split(' ')[0]
+const goTo = index => swiper.value?.slideTo(index, reduced ? 0 : 800)
+
+// Anima só o slide visível, usando apenas transform e opacity
+function reveal() {
+  if (reduced || !ctx) return
+  const slide = swiper.value?.slides[swiper.value.activeIndex]
+  if (!slide) return
+
+  ctx.add(() => {
+    gsap.fromTo(slide.querySelector('img'),
+      { scale: 1.14 },
+      { scale: 1, duration: 1.4, ease: 'power3.out', overwrite: 'auto' })
+    gsap.fromTo(slide.querySelector('.spot__frame'),
+      { opacity: 0, x: -14, y: -14 },
+      { opacity: 1, x: 0, y: 0, duration: 1, delay: .25, ease: 'power3.out', overwrite: 'auto' })
+    gsap.fromTo(slide.querySelectorAll('[data-reveal]'),
+      { opacity: 0, y: 26 },
+      { opacity: 1, y: 0, duration: .75, stagger: .09, delay: .15, ease: 'power3.out', overwrite: 'auto' })
+  })
 }
 
-function selectPerson(index, behavior = 'smooth') {
-  if (index < 0 || index >= c.team.length) return
-  activeIndex.value = index
-  // Scroll only this container: never move the page on mount or selection.
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  track.value?.scrollTo({ left: index * (cardWidth + gap), behavior: reduced ? 'instant' : behavior })
-}
+function onChange(instance) {
+  activeIndex.value = instance.activeIndex
+  reveal()
 
-function updateActiveCard() {
-  cancelAnimationFrame(scrollFrame)
-  scrollFrame = requestAnimationFrame(() => {
-    if (!track.value) return
-    const center = track.value.getBoundingClientRect().left + track.value.clientWidth / 2
-    let nearestIndex = 0
-    let nearestDistance = Infinity
-
-    cards.value.forEach((card, index) => {
-      if (!card || index >= c.team.length) return
-      const bounds = card.getBoundingClientRect()
-      const distance = Math.abs(bounds.left + bounds.width / 2 - center)
-      if (distance < nearestDistance) {
-        nearestDistance = distance
-        nearestIndex = index
-      }
+  // Rola apenas a fileira de miniaturas, nunca a página
+  nextTick(() => {
+    const list = rail.value
+    const item = list?.children[activeIndex.value]
+    if (!item) return
+    list.scrollTo({
+      left: item.offsetLeft - (list.clientWidth - item.clientWidth) / 2,
+      behavior: reduced ? 'auto' : 'smooth',
     })
-    activeIndex.value = nearestIndex
   })
 }
 
-onMounted(async () => {
-  await nextTick()
-  measureTrack()
-  resizeObserver = new ResizeObserver(() => {
-    cancelAnimationFrame(resizeFrame)
-    resizeFrame = requestAnimationFrame(measureTrack)
-  })
-  resizeObserver.observe(track.value)
+onMounted(() => {
+  ctx = gsap.context(() => {}, root.value)
+  // Primeira animação só quando a seção aparece (dispensa ScrollTrigger)
+  observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    reveal()
+    observer.disconnect()
+  }, { threshold: .25 })
+  observer.observe(root.value)
 })
 
-watch(() => c.team.length, async () => { await nextTick(); measureTrack() })
 onBeforeUnmount(() => {
-  cancelAnimationFrame(scrollFrame)
-  cancelAnimationFrame(resizeFrame)
-  resizeObserver?.disconnect()
+  observer?.disconnect()
+  ctx?.revert()
 })
 </script>
 
 <template>
-  <section id="equipe" class="content-section team-section" aria-labelledby="team-title">
-    <div class="team-heading">
+  <section id="equipe" ref="root" class="content-section team" aria-labelledby="team-title">
+    <header class="team__heading">
       <div>
         <p class="eyebrow">QUEM SOMOS</p>
         <h2 id="team-title">Uma equipe que escuta e orienta</h2>
       </div>
 
-      <div v-if="c.team.length > 1" class="team-controls" aria-label="Controles da equipe">
-        <button type="button" :disabled="activeIndex === 0" aria-label="Profissional anterior" @click="selectPerson(activeIndex - 1)">
+      <div v-if="c.team.length > 1" class="team__controls">
+        <span aria-live="polite"><strong>{{ activeIndex + 1 }}</strong> de {{ c.team.length }}</span>
+        <button type="button" :disabled="activeIndex === 0" aria-label="Profissional anterior" @click="goTo(activeIndex - 1)">
           <i class="mdi mdi-arrow-left" aria-hidden="true" />
         </button>
-        <span aria-live="polite"><strong>{{ activeIndex + 1 }}</strong> / {{ c.team.length }}</span>
-        <button type="button" :disabled="activeIndex === c.team.length - 1" aria-label="Próximo profissional" @click="selectPerson(activeIndex + 1)">
+        <button type="button" :disabled="activeIndex >= c.team.length - 1" aria-label="Próximo profissional" @click="goTo(activeIndex + 1)">
           <i class="mdi mdi-arrow-right" aria-hidden="true" />
         </button>
       </div>
-    </div>
+    </header>
 
-    <div class="team-carousel" role="region" aria-roledescription="carrossel" aria-label="Profissionais do escritório">
-      <div ref="track" class="team-carousel__track" tabindex="0" aria-label="Equipe: use as setas para navegar" @scroll.passive="updateActiveCard"
-        @keydown.right.prevent="selectPerson(activeIndex + 1)" @keydown.left.prevent="selectPerson(activeIndex - 1)"
-        @keydown.home.prevent="selectPerson(0)" @keydown.end.prevent="selectPerson(c.team.length - 1)">
-        <article
-          v-for="(person, index) in c.team"
-          :key="`${person.name}-${person.role}-${index}`"
-          :ref="element => registerCard(element, index)"
-          class="team-card"
-          :class="{ 'team-card--active': activeIndex === index }"
-          :aria-label="`${index + 1} de ${c.team.length}: ${person.name}`"
-        >
-          <div class="team-card__photo">
-            <img :src="person.photo" :alt="person.name" loading="lazy">
-            <span aria-hidden="true">0{{ index + 1 }}</span>
+    <Swiper
+      class="team__slider"
+      :modules="modules"
+      :a11y="a11y"
+      :keyboard="{ enabled: true, onlyInViewport: true }"
+      :speed="reduced ? 0 : 800"
+      :space-between="24"
+      @swiper="instance => swiper = instance"
+      @slide-change="onChange"
+    >
+      <SwiperSlide v-for="(person, index) in c.team" :key="`${person.name}-${index}`">
+        <article class="spot" :inert="activeIndex !== index ? '' : null">
+          <div class="spot__media">
+            <div class="spot__photo">
+              <img :src="person.photo" :alt="person.name" loading="lazy" decoding="async">
+            </div>
+            <span class="spot__frame" aria-hidden="true" />
           </div>
-          <div class="team-card__content">
-            <p class="team-card__role">{{ person.role }}</p>
-            <h3>{{ person.name }}</h3>
-            <p class="team-card__description">{{ person.description }}</p>
-            <a v-if="c.professionalProfiles?.[index]?.slug" class="text-link" :href="`/equipe/${c.professionalProfiles[index].slug}`">Conhecer profissional <i class="mdi mdi-arrow-right" aria-hidden="true" /></a>
+
+          <div class="spot__info">
+            <span class="spot__monogram" aria-hidden="true">{{ firstName(person.name).charAt(0) }}</span>
+            <p class="spot__role" data-reveal>{{ person.role }}</p>
+            <h3 data-reveal>{{ person.name }}</h3>
+            <span class="spot__rule" data-reveal aria-hidden="true" />
+            <p class="spot__description" data-reveal>{{ person.description }}</p>
+            <div v-if="c.professionalProfiles?.[index]?.slug" data-reveal>
+              <a class="spot__link" :href="`/equipe/${c.professionalProfiles[index].slug}`">
+                Conhecer {{ firstName(person.name) }}
+                <i class="mdi mdi-arrow-top-right" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </article>
-      </div>
-    </div>
+      </SwiperSlide>
+    </Swiper>
 
-    <div v-if="c.team.length > 1" class="team-dots" aria-label="Selecionar profissional">
+    <div v-if="c.team.length > 1" ref="rail" class="team__rail" aria-label="Selecionar profissional">
       <button
         v-for="(person, index) in c.team"
         :key="`${person.name}-${index}`"
         type="button"
-        :class="{ active: activeIndex === index }"
-        :aria-label="`Exibir ${person.name}`"
+        class="thumb"
+        :class="{ 'thumb--active': activeIndex === index }"
         :aria-current="activeIndex === index ? 'true' : undefined"
-        @click="selectPerson(index)"
-      />
+        @click="goTo(index)"
+      >
+        <img :src="person.photo" alt="" loading="lazy" decoding="async">
+        <span>
+          <strong>{{ person.name }}</strong>
+          <small>{{ person.role }}</small>
+        </span>
+      </button>
     </div>
   </section>
 </template>
 
 <style scoped>
-.team-section {
-  --team-gap: clamp(18px, 2.4vw, 32px);
+.team {
+  --ink: color-mix(in srgb, var(--color-primary), #000 58%);
+  --soft: color-mix(in srgb, var(--color-primary), #fff 65%);
   overflow: hidden;
 }
 
-.team-heading {
+.team__heading {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 34px;
+  gap: 24px;
+  margin-bottom: 36px;
 }
+.team__heading .eyebrow,
+.team__heading h2 { margin-bottom: 0; }
 
-.team-heading .eyebrow,
-.team-heading h2 {
-  margin-bottom: 0;
-}
-
-.team-controls {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 0 0 auto;
-}
-
-.team-controls button {
-  width: 46px;
-  height: 46px;
+.team__controls { display: flex; align-items: center; gap: 10px; }
+.team__controls span { margin-right: 10px; color: #65716d; font-size: .85rem; }
+.team__controls strong { color: var(--color-primary); font: 500 1.6rem Georgia, serif; }
+.team__controls button {
+  width: 48px;
+  height: 48px;
   display: grid;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--color-primary), transparent 62%);
+  border: 1px solid color-mix(in srgb, var(--color-primary), transparent 65%);
   border-radius: 50%;
   color: var(--color-primary);
-  transition: color .25s ease, background-color .25s ease, transform .25s ease;
+  transition: background-color .25s, color .25s, opacity .25s;
 }
+.team__controls button:not(:disabled):hover { background: var(--color-primary); color: #fff; }
+.team__controls button:disabled { opacity: .35; cursor: default; }
 
-.team-controls button:not(:disabled):hover {
+.team__slider { width: 100%; }
+.team__slider :deep(.swiper-slide) { height: auto; }
+
+.spot {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  height: 100%;
+  background: var(--ink);
   color: #fff;
-  background: var(--color-primary);
-  transform: translateY(-2px);
+  cursor: grab;
 }
+.spot:active { cursor: grabbing; }
 
-.team-controls span {
-  min-width: 42px;
-  color: #7a8388;
-  font-size: .78rem;
-  text-align: center;
-}
-
-.team-controls strong {
-  color: var(--color-primary);
-  font-size: 1rem;
-}
-
-.team-carousel {
-  padding: 25px 3px 28px;
-}
-
-.team-carousel__track {
-  display: flex;
-  align-items: stretch;
-  gap: var(--team-gap);
-  overflow-x: auto;
-  padding: 28px var(--edge-space, 0px);
-  margin: -28px 0;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: none;
-}
-
-.team-carousel__track::-webkit-scrollbar {
-  display: none;
-}
-
-.team-card {
-  flex: 0 0 var(--card-width, 300px);
-  width: var(--card-width, 300px);
-  min-width: 0;
-  background: #fff;
-  border: 1px solid #e1e5e4;
-  box-shadow: 0 10px 34px rgb(27 47 40 / 7%);
-  scroll-snap-align: center;
-  transform: scale(.94);
-  opacity: 1;
-  transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .35s ease, box-shadow .35s ease, border-color .35s ease;
-}
-
-.team-card--active {
-  z-index: 2;
-  opacity: 1;
-  transform: scale(1);
-  border-color: color-mix(in srgb, var(--color-primary), transparent 55%);
-  box-shadow: 0 22px 52px rgb(27 47 40 / 16%);
-}
-
-.team-card__photo {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 3.45;
-  background: #e9ecea;
-}
-
-.team-card__photo::after {
-  content: '';
+.spot__media { position: relative; min-height: 520px; }
+.spot__photo { position: absolute; inset: 0; overflow: hidden; background: #e9ecea; }
+.spot__photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.spot__frame {
   position: absolute;
-  inset: auto 0 0;
-  height: 38%;
-  background: linear-gradient(transparent, rgb(16 31 26 / 52%));
+  inset: 18px;
+  border: 1px solid rgb(255 255 255 / 55%);
   pointer-events: none;
 }
 
-.team-card__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  filter: saturate(.84);
-  transition: transform .7s cubic-bezier(.22, 1, .36, 1), filter .35s ease;
+.spot__info {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(28px, 5vw, 72px);
+  overflow: hidden;
 }
-
-.team-card--active .team-card__photo img {
-  filter: saturate(1);
-  transform: scale(1.025);
-}
-
-.team-card__photo span {
+.spot__monogram {
   position: absolute;
-  right: 18px;
-  bottom: 12px;
-  z-index: 1;
-  color: #fff;
-  font: 500 .78rem/1 Georgia, serif;
-  letter-spacing: .14em;
+  z-index: -1;
+  right: -2%;
+  bottom: -18%;
+  font: italic 400 clamp(14rem, 28vw, 24rem)/1 Georgia, serif;
+  color: rgb(255 255 255 / 5%);
+  user-select: none;
 }
-
-.team-card__content {
-  padding: 22px 24px 24px;
+.spot__role { margin: 0 0 12px; color: var(--soft); font-size: .95rem; }
+.spot h3 {
+  margin: 0;
+  color: inherit;
+  font: 400 clamp(2rem, 4vw, 3.4rem)/1.08 Georgia, serif;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
-
-.team-card__role {
-  color: var(--color-primary);
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .09em;
-  margin: 0 0 7px;
-  text-transform: uppercase;
-}
-
-.team-card h3 {
-  font: 500 clamp(1.15rem, 1.7vw, 1.4rem)/1.2 Georgia, serif;
+.spot__rule { width: 56px; height: 1px; margin: 26px 0; background: var(--soft); }
+.spot__description {
+  max-width: 54ch;
   margin: 0;
+  color: rgb(255 255 255 / 82%);
+  line-height: 1.8;
 }
-
-.team-card__description {
-  color: #65716d;
-  font-size: .88rem;
-  line-height: 1.65;
-  margin: 12px 0 0;
-}
-
-.team-dots {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.team-dots button {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 20px;
-  background: transparent;
-  transition: width .3s ease, background-color .3s ease;
-}
-
-.team-dots button::after {
-  content: '';
-  display: block;
-  margin: auto;
-  width: 8px;
-  height: 8px;
-  border-radius: 20px;
-  background: #737e79;
-}
-.team-dots button.active::after {
-  width: 28px;
-  background: var(--color-primary);
-}
-
-@media (max-width: 700px) {
-  .team-heading {
-    align-items: flex-start;
-    margin-bottom: 20px;
-  }
-
-  .team-controls span {
-    display: none;
-  }
-
-  .team-controls {
-    gap: 8px;
-    padding-top: 3px;
-  }
-
-  .team-controls button {
-    width: 40px;
-    height: 40px;
-  }
-
-  .team-carousel {
-    padding-block: 18px 22px;
-  }
-
-  .team-carousel__track {
-    padding-block: 24px;
-    margin: -24px 0;
-  }
-
-  .team-card {
-    transform: scale(.96);
-  }
-
-  .team-card--active {
-    transform: scale(1);
-  }
-
-  .team-card__photo {
-    aspect-ratio: 4 / 3.7;
-  }
-
-  .team-card__content {
-    padding: 20px;
-  }
-}
-
-:global(.accessible-contrast) .team-card {
-  background: #000;
+.spot__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  padding: 14px 24px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 40px;
   color: #fff;
-  border-color: #fff;
+  text-decoration: none;
+  transition: background-color .25s, color .25s;
 }
-:global(.accessible-contrast) .team-controls button {
-  color: #ffeb3b;
-  border-color: #ffeb3b;
+.spot__link:hover { background: #fff; color: var(--ink); }
+.spot__link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.team__rail {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
-:global(.accessible-contrast) .team-dots button::after {
-  background: #fff;
+.team__rail::-webkit-scrollbar { display: none; }
+
+.thumb {
+  flex: 1 0 220px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 4px;
+  border-top: 2px solid #dfe3e2;
+  text-align: left;
+  opacity: .65;
+  transition: opacity .25s, border-color .25s;
 }
-:global(.accessible-contrast) .team-dots button.active::after {
-  background: #ffeb3b;
+.thumb:hover,
+.thumb--active { opacity: 1; }
+.thumb--active { border-color: var(--color-primary); }
+.thumb img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; }
+.thumb strong { display: block; font: 500 1rem Georgia, serif; }
+.thumb small { display: block; color: #65716d; font-size: .78rem; }
+
+@media (max-width: 800px) {
+  .spot { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .spot__media { min-height: 0; aspect-ratio: 4 / 4.4; }
+  .spot__info { justify-content: flex-start; }
+  .team__controls span { display: none; }
+  .thumb { flex: 0 0 200px; }
 }
+
+:global(.accessible-contrast .spot) { background: #000; border: 1px solid #fff; }
+:global(.accessible-contrast .spot__role),
+:global(.accessible-contrast .spot__link),
+:global(.accessible-contrast .team__controls button),
+:global(.accessible-contrast .team__controls strong) { color: #ffeb3b; border-color: #ffeb3b; }
+:global(.accessible-contrast .thumb) { opacity: 1; color: #fff; }
+:global(.accessible-contrast .thumb small) { color: #fff; }
+:global(.accessible-contrast .thumb--active) { border-color: #ffeb3b; }
 
 @media (prefers-reduced-motion: reduce) {
-  .team-card,
-  .team-card__photo img,
-  .team-controls button,
-  .team-dots button {
-    transition: none;
-  }
+  .team__controls button,
+  .spot__link,
+  .thumb { transition: none; }
 }
 </style>
