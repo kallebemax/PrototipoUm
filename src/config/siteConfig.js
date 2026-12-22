@@ -1,22 +1,25 @@
 import { reactive } from 'vue'
 import { originSuffix } from '../composables/useOrigin.js'
 
-
-
 export const siteConfig = reactive({
+  // ──────────────────────────────────────────────────────────────────────
+  // MARCA
+  // ──────────────────────────────────────────────────────────────────────
   brand: {
-    officeName: 'Benedito R. Dias',
-    shortName: 'Benedito R. Dias',
-    professionalName: 'Benedito Ribeiro Dias',
-    oab: 'OAB/SP 544.279',
-    logo: '/LogoPng06.png', 
-    initials: 'BD',
-    favicon: '/LogoPng06.png', 
+    officeName: 'Nascimento Advocacia',
+    shortName: 'Nascimento',
+    professionalName: 'Cinthya Nascimento',
+    oab: 'OAB/SP 217.591',
+    logo: '/LogoPng07.png',
+    initials: 'NA',
+    favicon: '/LogoPng07.png',
     developer: 'Kallebe Max',
   },
-
+  // ──────────────────────────────────────────────────────────────────────
+  // CORES (CONFIRMAR identidade do cliente)
+  // ──────────────────────────────────────────────────────────────────────
   theme: {
-    primary: '#92725D',
+    primary: '#40240D',
     primaryDark: '#050E1F',
     secondary: '#4a5562',
     accent: '#C9CED6',
@@ -24,48 +27,69 @@ export const siteConfig = reactive({
     surfaceSoft: '#F2F5F9',
     text: '#1A2433',
   },
-
+  // ──────────────────────────────────────────────────────────────────────
+  // TOPO DO SITE (CONFIRMAR vídeo e imagem)
+  // ──────────────────────────────────────────────────────────────────────
   hero: {
-    eyebrow: 'Benedito Ribeiro Dias | Advocacia',
-    title: 'Precisando proteger os seus direitos?',
-    highlight: 'seus direitos',
-    subtitle: 'Atuação em Direito do Trabalho, Família, Civil, Penal e Saúde, com ética, transparência e orientação clara. Atendimento em Itanhaém e região da Baixada Santista.',
-    video: '/IMG-VIDEOS/Teste.mp4', // CONFIRMAR: trocar pelo vídeo do escritório
-    backgroundImage: '/media/BannerOf.png', // CONFIRMAR: trocar pela imagem do novo site
-    ctaLabel: 'Fale com o advogado agora',
+    eyebrow: 'Nascimento Advocacia | 24 anos de experiência',
+    title: 'Experiência e Segurança em Direito Previdenciário',
+    highlight: 'Direito Previdenciário',
+    subtitle: '24 anos de atuação comprometida com a defesa dos seus direitos trabalhistas e previdenciários. Soluções jurídicas estratégicas e personalizadas para garantir sua tranquilidade.',
+    video: '/IMG-VIDEOS/Teste.mp4',
+    backgroundImage: '/media/BannerOf.png',
+    ctaLabel: 'Agendar Consulta',
     highlights: [
-      'Trabalho, Família, Civil, Penal e Saúde',
-      'Ética, transparência e linguagem clara',
-      'Atendimento em Itanhaém e Baixada Santista',
+      'Direito Previdenciário, Trabalhista e Cível',
+      'Abordagem consultiva e humanizada',
+      'Atendimento online em todo o Brasil',
     ],
   },
-
+  // ──────────────────────────────────────────────────────────────────────
+  // CONTATO E LOCALIZAÇÃO (CONFIRMAR coordenadas e horário)
+  // ──────────────────────────────────────────────────────────────────────
   contact: {
-    phone: '(13) 99753-7893',
-    phoneRaw: '5513997537893',
-    whatsapp: '5513997537893',
-    whatsappMessage: 'Olá, vim pelo site e preciso de orientação jurídica com o Dr. Benedito Ribeiro Dias.',
-    email: '', // CONFIRMAR: e-mail do escritório
-    // CONFIRMAR: endereço provisório (exemplo na região central de Itanhaém). Trocar pelo real.
-    address: 'Avenida Condessa de Vimieiro, 1000, sala 1, Centro, Itanhaém/SP',
-    city: 'Itanhaém/SP',
-    zipCode: '11740-000', // CONFIRMAR: CEP exato do endereço
-    businessHours: '', // CONFIRMAR
+    phone: '(12) 99779-3605',
+    phoneRaw: '5512997793605',
+    landline: '(12) 3645-5761',
+    landlineRaw: '551236455761',
+    whatsapp: '5512997793605',
+    whatsappMessage: 'Olá, vim pelo site do Nascimento Advocacia e gostaria de agendar uma consulta.',
+    email: 'cinthya@adv.oabsp.org.br',
+    secondaryEmail: 'cinthyan@yahoo.com.br',
+    address: 'Rua Ignacio Henrique Romeiro, 74, Chácara da Galega, Pindamonhangaba/SP',
+    city: 'Pindamonhangaba/SP',
+    zipCode: '12422-120',
+    businessHours: '',
     emergencyPhone: '',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Avenida+Condessa+de+Vimieiro+1000+Itanhaem+SP',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rua+Ignacio+Henrique+Romeiro+74+Pindamonhangaba+SP',
     mapZoom: 16,
-    latitude: -24.1830, // CONFIRMAR: coordenadas aproximadas do centro de Itanhaém
-    longitude: -46.7890,
+    latitude: -22.924,
+    longitude: -45.462,
   },
-
   booking: {
     url: '',
-    modes: ['Presencial', 'Online'],
+    modes: [
+      'Presencial',
+      'Online',
+    ],
   },
-
-  // Listas de documentos exibidas no site. "approved: false" = ainda não revisada
-  // pelo advogado. Revise e mude para true (com reviewedBy/reviewedAt) para publicar.
+  // ──────────────────────────────────────────────────────────────────────
+  // DOCUMENTOS (approved: false até revisão)
+  // ──────────────────────────────────────────────────────────────────────
   documentChecklists: [
+    {
+      area: 'Direito previdenciário',
+      approved: false,
+      reviewedBy: '',
+      reviewedAt: '',
+      items: [
+        'Documento de identificação com foto e CPF',
+        'Carteira de trabalho e extrato CNIS (Meu INSS)',
+        'Carta de concessão ou de indeferimento do INSS, se houver',
+        'Laudos, exames e atestados, quando o pedido envolver saúde ou incapacidade',
+        'PPP ou laudos de atividade especial, se houver',
+      ],
+    },
     {
       area: 'Direito do trabalho',
       approved: false,
@@ -73,21 +97,9 @@ export const siteConfig = reactive({
       reviewedAt: '',
       items: [
         'Documento de identificação com foto e CPF',
-        'Carteira de trabalho (física ou digital) e contrato de trabalho, se houver',
+        'Carteira de trabalho e contrato, se houver',
         'Holerites, extratos do FGTS e termo de rescisão',
         'Conversas, e-mails e demais provas relacionadas ao caso',
-      ],
-    },
-    {
-      area: 'Direito de família',
-      approved: false,
-      reviewedBy: '',
-      reviewedAt: '',
-      items: [
-        'Documento de identificação com foto e CPF',
-        'Certidão de casamento, nascimento dos filhos ou declaração de união estável',
-        'Comprovantes de renda e de despesas dos filhos, quando o tema for pensão',
-        'Documentos de bens (imóveis, veículos, contas), quando o tema for partilha ou inventário',
       ],
     },
     {
@@ -96,45 +108,9 @@ export const siteConfig = reactive({
       reviewedBy: '',
       reviewedAt: '',
       items: [
-        'Documento de identificação com foto e CPF/CNPJ',
-        'Contratos, recibos, notas fiscais e comprovantes de pagamento',
-        'Conversas, e-mails e notificações recebidas',
-        'Número de processos já em andamento, se houver',
-      ],
-    },
-    {
-      area: 'Direito à saúde',
-      approved: false,
-      reviewedBy: '',
-      reviewedAt: '',
-      items: [
         'Documento de identificação com foto e CPF',
-        'Laudos, receitas e relatório médico com o pedido do tratamento',
-        'Contrato ou carteirinha do plano de saúde, se houver',
-        'Negativa do plano ou do serviço de saúde, de preferência por escrito, e protocolos de atendimento',
-      ],
-    },
-    {
-      area: 'Direito penal',
-      approved: false,
-      reviewedBy: '',
-      reviewedAt: '',
-      items: [
-        'Documento de identificação de quem está fazendo o contato',
-        'Intimações, citações, boletim de ocorrência ou decisões recebidas',
-        'Número do processo ou do inquérito, se houver',
-        'Nome e contato de familiar ou testemunha, se for útil ao caso',
-      ],
-    },
-    {
-      area: 'Consultoria e contratos',
-      approved: false,
-      reviewedBy: '',
-      reviewedAt: '',
-      items: [
-        'Documento de identificação com foto e CPF/CNPJ',
-        'Contratos, editais, notificações e demais documentos relacionados ao caso',
-        'Número de processos já em andamento, se houver',
+        'Contratos, recibos e comprovantes de pagamento',
+        'Conversas, e-mails e notificações',
       ],
     },
     {
@@ -149,64 +125,62 @@ export const siteConfig = reactive({
       ],
     },
   ],
-
+  // ──────────────────────────────────────────────────────────────────────
+  // PERFIL PROFISSIONAL
+  // ──────────────────────────────────────────────────────────────────────
   professionalProfiles: [
     {
-      slug: 'benedito-ribeiro-dias',
-      registration: 'OAB/SP 544.279',
+      slug: 'cinthya-nascimento',
+      registration: 'OAB/SP 217.591',
       education: [
-        'Graduado em Direito pela ESAMC Santos',
+        'Pós-graduação em Direito Empresarial',
+        'Especialização em Direito do Trabalho',
+        'Especialização em Direito Previdenciário',
+        'Pós-graduação em Inteligência Artificial aplicada à Advocacia',
+        'OAB/SP 217.591: registro regular',
       ],
       areas: [
+        'Direito previdenciário',
         'Direito do trabalho',
-        'Direito de família',
         'Direito civil',
-        'Direito penal',
-        'Direito à saúde',
       ],
-      biography: 'Benedito Ribeiro Dias é advogado, com mais de 18 anos de experiência em gestão empresarial, contratos, licitações, negociação estratégica e consultoria corporativa. Atua com ética e transparência, buscando soluções seguras e responsáveis, com orientação prática para proteger direitos e prevenir conflitos.',
-      email: '', // CONFIRMAR
+      biography: 'Mais de duas décadas de atuação dedicada ao Direito Previdenciário e Trabalhista, com compromisso com a excelência profissional e atualização contínua.',
+      email: 'cinthya@adv.oabsp.org.br',
       whatsapp: '',
     },
   ],
-
   social: {
-    instagram: '', // CONFIRMAR: @ do Instagram do escritório
+    instagram: '',
   },
-
+  // ──────────────────────────────────────────────────────────────────────
+  // LINK NA BIO
+  // ──────────────────────────────────────────────────────────────────────
   linkBio: {
-    title: 'Benedito Ribeiro Dias Advocacia',
-    eyebrow: 'Trabalho · Família · Civil · Penal · Saúde',
-    description: 'Ética, transparência e orientação jurídica clara em Itanhaém e na Baixada Santista.',
+    title: 'Nascimento Advocacia',
+    eyebrow: 'Previdenciário · Trabalhista · Cível',
+    description: '24 anos de experiência no Vale do Paraíba.',
     coverImage: '',
     coverAlt: '',
-    teamTitle: 'Fale com o advogado',
-    whatsappMessage: 'Olá! Vim pelo link da bio e preciso de orientação jurídica com o Dr. Benedito Ribeiro Dias.',
-    // Mostra no máximo 3 pessoas de team. Para ocultar uma, use linkBio: false nela.
+    teamTitle: 'Fale com o escritório',
+    whatsappMessage: 'Olá! Vim pelo link da bio e gostaria de agendar uma consulta.',
     quickLinks: [
       {
         label: 'Conheça o escritório',
-        description: 'Direito do Trabalho, Família, Civil, Penal e Saúde.',
+        description: 'Direito Previdenciário, Trabalhista e Cível.',
         href: '#inicio',
         icon: 'mdi-web',
       },
       {
         label: 'Entre em contato',
-        description: 'Atendimento em Itanhaém, Baixada Santista/SP.',
+        description: 'Atendimento em Pindamonhangaba/SP e online em todo o Brasil.',
         href: '#contato',
         icon: 'mdi-message-text-outline',
       },
     ],
   },
-
-  // ─────────────────────────────────────────────────────────────────────────
-  // PRODUTOS E SERVIÇOS DIGITAIS
-  // enabled: false  → nada aparece no site nem no link na bio.
-  // enabled: true   → cada item vira um banner horizontal com título e botão.
-  // Imagens: coloque em /public e informe o caminho (ex.: '/media/mapa.jpg').
-  // Proporção recomendada da arte: 1200 x 480 px (horizontal).
-  // O escritório não vende cursos ou materiais: seção desligada.
-  // ─────────────────────────────────────────────────────────────────────────
+  // ──────────────────────────────────────────────────────────────────────
+  // PRODUTOS (desligado)
+  // ──────────────────────────────────────────────────────────────────────
   products: {
     enabled: false,
     showOnSite: false,
@@ -271,15 +245,9 @@ export const siteConfig = reactive({
     },
     items: [],
   },
-
-  // ─────────────────────────────────────────────────────────────────────────
-  // QUESTIONÁRIO DE AJUDA (página /ajuda)
-  // enabled: false  → a página e os botões deixam de existir.
-  // type da pergunta: 'single' | 'multiple' | 'text' | 'textarea' | 'phone'
-  // showIf mostra a pergunta só se a resposta anterior combinar (usa "value").
-  // Em options, { label, value, whatsapp }: com whatsapp preenchido, quem escolhe
-  // aquela opção é encaminhado para esse número.
-  // ─────────────────────────────────────────────────────────────────────────
+  // ──────────────────────────────────────────────────────────────────────
+  // QUESTIONÁRIO (/ajuda)
+  // ──────────────────────────────────────────────────────────────────────
   quiz: {
     enabled: true,
     showOnSite: true,
@@ -287,22 +255,22 @@ export const siteConfig = reactive({
     buttonLabel: 'Responder questionário',
     buttonDescription: 'Leva cerca de 3 minutos e agiliza seu atendimento',
     pageTitle: 'Vamos entender o seu caso',
-    pageIntro: 'Responda algumas perguntas rápidas sobre a sua situação. No final, enviamos tudo organizado para o WhatsApp do escritório, para que o atendimento comece mais rápido.',
+    pageIntro: 'Responda algumas perguntas rápidas. No final, enviamos tudo organizado para o WhatsApp do escritório.',
     estimatedTime: '3 minutos',
-    privacyNote: 'Se tiver o número do processo, pode informar. Não envie senhas, códigos SMS nem fotos de documentos. Nada é salvo em servidor: você só envia o que quiser.',
-    whatsapp: '', // vazio: usa contact.whatsapp
+    privacyNote: 'Não envie senhas (inclusive do Meu INSS), códigos SMS nem fotos de documentos. Nada é salvo em servidor: você só envia o que quiser.',
+    whatsapp: '',
     requireConsent: true,
     consentText: 'Concordo em compartilhar estas informações com o escritório pelo WhatsApp para receber orientação.',
-    messageIntro: 'Olá! Respondi o questionário do site do escritório Benedito Ribeiro Dias Advocacia. Seguem minhas respostas:',
+    messageIntro: 'Olá! Respondi o questionário do site do Nascimento Advocacia. Seguem minhas respostas:',
     finishTitle: 'Tudo pronto!',
     finishText: 'Confira o resumo e toque no botão para enviar suas respostas pelo WhatsApp.',
     finishButton: 'Enviar respostas pelo WhatsApp',
     questions: [
       {
         id: 'nome',
-        label: 'Nome de quem está falando',
+        label: 'Nome',
         title: 'Como podemos te chamar?',
-        help: 'Usamos seu nome apenas para começar a conversa de forma mais pessoal.',
+        help: 'Para começar a conversa.',
         type: 'text',
         placeholder: 'Seu nome',
         required: true,
@@ -312,342 +280,329 @@ export const siteConfig = reactive({
         id: 'quem',
         label: 'Perfil de quem pede ajuda',
         title: 'Quem está pedindo ajuda?',
-        help: 'Isso nos ajuda a direcionar o atendimento da melhor forma.',
+        help: 'Escolha a opção que mais se aproxima.',
         type: 'single',
         required: true,
         icon: 'mdi-account-group-outline',
         options: [
-          { label: 'Eu mesmo(a)', value: 'pf' },
-          { label: 'Trabalhador(a) ou ex-empregado(a)', value: 'trabalhador' },
-          { label: 'Empresa ou empreendedor', value: 'empresa' },
-          { label: 'Familiar ou outra pessoa em nome de alguém', value: 'familiar' },
+          'Eu mesmo(a)',
+          'Trabalhador(a) ou ex-empregado(a)',
+          'Aposentado(a) ou pensionista',
+          'Empresa ou empreendedor',
+          'Familiar em nome de alguém',
         ],
       },
       {
         id: 'area',
         label: 'Assunto',
         title: 'Sobre qual assunto você precisa de ajuda?',
-        help: 'Escolha o que mais se aproxima. Se não tiver certeza, marque a última opção: o advogado ajuda a identificar.',
-        type: 'single',
-        required: true,
         icon: 'mdi-scale-balance',
         options: [
-          { label: 'Direito do trabalho (demissão, verbas, direitos do empregado)', value: 'trabalho' },
-          { label: 'Direito de família (divórcio, pensão, guarda, inventário)', value: 'familia' },
-          { label: 'Direito civil (contratos, cobranças, indenizações)', value: 'civil' },
-          { label: 'Direito penal (inquérito, processo criminal, prisão)', value: 'penal' },
-          { label: 'Direito à saúde (plano de saúde, medicamentos, tratamentos)', value: 'saude' },
-          { label: 'Avaliação jurídica / outro assunto / não sei', value: 'outro' },
+          {
+            label: 'Pedir um benefício ou aposentadoria',
+            value: 'concessao',
+          },
+          {
+            label: 'O INSS negou meu benefício',
+            value: 'negado',
+          },
+          {
+            label: 'Revisão ou planejamento da aposentadoria',
+            value: 'revisao',
+          },
+          {
+            label: 'Questão trabalhista',
+            value: 'trabalho',
+          },
+          {
+            label: 'Questão cível (contratos, cobranças, indenizações)',
+            value: 'civel',
+          },
+          {
+            label: 'Outro assunto / não sei',
+            value: 'outro',
+          },
+        ],
+        type: 'single',
+        required: true,
+        help: 'Escolha a opção que mais se aproxima.',
+      },
+      {
+        id: 'beneficio',
+        label: 'Benefício',
+        title: 'Qual benefício?',
+        icon: 'mdi-card-account-details-outline',
+        options: [
+          'Aposentadoria por idade ou tempo de contribuição',
+          'Aposentadoria especial',
+          'Benefício por incapacidade',
+          'Pensão por morte',
+          'BPC/LOAS (assistencial)',
+          'Outro / não sei',
+        ],
+        type: 'single',
+        required: true,
+        help: 'Escolha a opção que mais se aproxima.',
+        showIf: {
+          question: 'area',
+          is: [
+            'concessao',
+            'negado',
+            'revisao',
+          ],
+        },
+      },
+      {
+        id: 'negativa',
+        label: 'Data da negativa',
+        title: 'Há quanto tempo foi a negativa?',
+        icon: 'mdi-calendar-alert',
+        options: [
+          'Menos de 30 dias',
+          'Mais de 30 dias',
+          'Não sei',
+        ],
+        type: 'single',
+        required: true,
+        help: 'Escolha a opção que mais se aproxima.',
+        showIf: {
+          question: 'area',
+          is: [
+            'negado',
+          ],
+        },
+      },
+      {
+        id: 'inss_pedido',
+        label: 'Pedido no INSS',
+        title: 'Você já fez o pedido no INSS?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-file-send-outline',
+        showIf: {
+          question: 'area',
+          is: [
+            'concessao',
+            'revisao',
+          ],
+        },
+        options: [
+          'Ainda não',
+          'Sim, está em análise',
+          'Sim, foi aprovado',
+          'Sim, foi negado',
+          'Não sei',
         ],
       },
-      // ── Perguntas que só aparecem conforme a resposta anterior (showIf) ──
+      {
+        id: 'contribuicao',
+        label: 'Tempo de contribuição',
+        title: 'Quanto tempo de contribuição você tem, aproximadamente?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-timer-sand',
+        showIf: {
+          question: 'area',
+          is: [
+            'concessao',
+            'revisao',
+          ],
+        },
+        options: [
+          'Menos de 15 anos',
+          'De 15 a 25 anos',
+          'Mais de 25 anos',
+          'Não sei',
+        ],
+      },
+      {
+        id: 'especial',
+        label: 'Atividade especial',
+        title: 'Você trabalhou exposto(a) a agentes nocivos ou em atividade de risco?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-hard-hat',
+        showIf: {
+          question: 'area',
+          is: [
+            'concessao',
+            'revisao',
+          ],
+        },
+        options: [
+          'Sim',
+          'Não',
+          'Não sei',
+        ],
+      },
+      {
+        id: 'laudos',
+        label: 'Documentos médicos',
+        title: 'Você tem laudos ou relatórios médicos?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-clipboard-pulse-outline',
+        showIf: {
+          question: 'area',
+          is: [
+            'negado',
+          ],
+        },
+        options: [
+          'Sim',
+          'Não',
+          'Não se aplica',
+        ],
+      },
       {
         id: 'trabalho_situacao',
         label: 'Situação no emprego',
         title: 'Você ainda trabalha nessa empresa?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
         icon: 'mdi-briefcase-outline',
-        showIf: { question: 'area', is: ['trabalho'] },
         options: [
           'Sim, ainda trabalho',
           'Fui demitido(a)',
           'Pedi demissão',
           'Sou empregador / empresa',
         ],
+        type: 'single',
+        required: true,
+        help: 'Escolha a opção que mais se aproxima.',
+        showIf: {
+          question: 'area',
+          is: [
+            'trabalho',
+          ],
+        },
       },
       {
         id: 'trabalho_tipo',
         label: 'Problema trabalhista',
         title: 'O que aconteceu?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
         icon: 'mdi-alert-circle-outline',
-        showIf: { question: 'area', is: ['trabalho'] },
         options: [
-          'Não recebi verbas rescisórias ou valores devidos',
-          'Horas extras ou adicionais não pagos',
-          'Trabalhei sem carteira assinada',
-          'Assédio ou situação grave no trabalho',
-          'Acidente ou doença ligados ao trabalho',
-          'Preciso de orientação como empresa',
+          'Verbas rescisórias ou valores não pagos',
+          'Horas extras ou adicionais',
+          'Trabalho sem carteira assinada',
+          'Assédio ou situação grave',
+          'Acidente ou doença do trabalho',
           'Outro / não sei',
         ],
-      },
-      {
-        id: 'trabalho_carteira',
-        label: 'Carteira assinada',
-        title: 'Você tinha carteira assinada?',
+        type: 'single',
+        required: true,
         help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-card-account-details-outline',
-        showIf: { question: 'area', is: ['trabalho'] },
-        options: [
-          'Sim',
-          'Não',
-          'Só em parte do período',
-          'Não se aplica',
-        ],
-      },
-      {
-        id: 'familia_tipo',
-        label: 'Assunto de família',
-        title: 'O que você precisa resolver?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-account-heart-outline',
-        showIf: { question: 'area', is: ['familia'] },
-        options: [
-          'Divórcio ou fim de união estável',
-          'Pensão alimentícia (pedir, revisar ou exonerar)',
-          'Guarda e convivência com os filhos',
-          'Inventário e partilha de bens',
-          'Reconhecimento de paternidade',
-          'Outro / não sei',
-        ],
-      },
-      {
-        id: 'familia_filhos',
-        label: 'Filhos menores',
-        title: 'Há filhos menores envolvidos?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-human-male-child',
-        showIf: { question: 'area', is: ['familia'] },
-        options: [
-          'Sim',
-          'Não',
-        ],
-      },
-      {
-        id: 'familia_acordo',
-        label: 'Acordo entre as partes',
-        title: 'Existe acordo entre as partes?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-handshake-outline',
-        showIf: { question: 'area', is: ['familia'] },
-        options: [
-          'Sim, estamos de acordo',
-          'Não, há conflito',
-          'Em parte',
-          'Não sei',
-        ],
-      },
-      {
-        id: 'civil_tipo',
-        label: 'Assunto civil',
-        title: 'O que você precisa resolver?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-file-document-edit-outline',
-        showIf: { question: 'area', is: ['civil'] },
-        options: [
-          'Analisar ou revisar um contrato',
-          'Cobrança indevida ou dívida',
-          'Indenização por danos',
-          'Problema com produto ou serviço (consumo)',
-          'Imóvel, locação ou vizinhança',
-          'Outro / não sei',
-        ],
-      },
-      {
-        id: 'civil_papeis',
-        label: 'Documentos do caso',
-        title: 'Você tem contrato ou comprovantes por escrito?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-file-check-outline',
-        showIf: { question: 'area', is: ['civil'] },
-        options: [
-          'Sim, tenho tudo',
-          'Tenho alguns documentos',
-          'Não tenho documentos',
-        ],
-      },
-      {
-        id: 'civil_posicao',
-        label: 'Posição no caso',
-        title: 'Você é quem cobra ou quem está sendo cobrado(a)?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-swap-horizontal',
-        showIf: { question: 'area', is: ['civil'] },
-        options: [
-          'Estou sendo cobrado(a) ou processado(a)',
-          'Quero cobrar ou reclamar algo',
-          'Quero apenas orientação preventiva',
-        ],
-      },
-      {
-        id: 'penal_papel',
-        label: 'Quem é o envolvido',
-        title: 'Quem é a pessoa envolvida no caso?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-account-alert-outline',
-        showIf: { question: 'area', is: ['penal'] },
-        options: [
-          'Eu mesmo(a)',
-          'Um familiar',
-          'Um amigo ou outra pessoa',
-        ],
-      },
-      {
-        id: 'penal_fase',
-        label: 'Fase do caso',
-        title: 'Em que fase está o caso?',
-        help: 'Se não souber, marque “Não sei”. O advogado confere.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-gavel',
-        showIf: { question: 'area', is: ['penal'] },
-        options: [
-          'Investigação / inquérito',
-          'Processo em andamento',
-          'Já houve sentença',
-          'Ainda não há investigação, preciso de orientação',
-          'Não sei',
-        ],
-      },
-      {
-        id: 'penal_preso',
-        label: 'Situação de prisão',
-        title: 'A pessoa está presa neste momento?',
-        help: 'Isso nos ajuda a priorizar o atendimento.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-lock-alert-outline',
-        showIf: { question: 'area', is: ['penal'] },
-        options: [
-          'Sim',
-          'Não',
-          'Não sei',
-        ],
-      },
-      {
-        id: 'saude_tipo',
-        label: 'Assunto de saúde',
-        title: 'O que aconteceu?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-hospital-box-outline',
-        showIf: { question: 'area', is: ['saude'] },
-        options: [
-          'Plano de saúde negou procedimento, exame ou cirurgia',
-          'Plano de saúde negou medicamento ou tratamento',
-          'Reajuste ou cancelamento do plano',
-          'Preciso de medicamento ou tratamento pelo SUS',
-          'Demora em consulta, exame ou cirurgia',
-          'Outro / não sei',
-        ],
-      },
-      {
-        id: 'saude_relatorio',
-        label: 'Relatório médico',
-        title: 'Você tem relatório médico indicando o tratamento?',
-        help: 'Escolha a opção que mais se aproxima.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-file-document-outline',
-        showIf: { question: 'area', is: ['saude'] },
-        options: [
-          'Sim',
-          'Não, ainda não',
-          'Não sei',
-        ],
-      },
-      {
-        id: 'saude_urgente',
-        label: 'Urgência médica',
-        title: 'Há risco à saúde se o tratamento demorar?',
-        help: 'Isso ajuda a equipe a priorizar casos urgentes.',
-        type: 'single',
-        required: true,
-        icon: 'mdi-heart-pulse',
-        showIf: { question: 'area', is: ['saude'] },
-        options: [
-          'Sim, é urgente',
-          'Não é urgente',
-          'Não sei',
-        ],
+        showIf: {
+          question: 'area',
+          is: [
+            'trabalho',
+          ],
+        },
       },
       {
         id: 'processo',
-        label: 'Número do processo',
-        title: 'Você tem o número de algum processo relacionado?',
-        help: 'Opcional. Se tiver, ajuda a localizar o andamento. Se não tiver, tudo bem.',
+        label: 'Número do processo ou benefício',
+        title: 'Tem o número de algum processo ou benefício?',
+        help: 'Opcional.',
         type: 'text',
-        placeholder: 'Número do processo (opcional)',
+        placeholder: 'Número (opcional)',
         required: false,
         icon: 'mdi-file-document-outline',
       },
       {
         id: 'urgencia',
-        label: 'Audiência, prazo ou urgência',
-        title: 'Há audiência, prazo ou urgência próxima?',
-        help: 'Isso ajuda a equipe a priorizar casos com data marcada ou urgência médica.',
+        label: 'Prazo ou urgência',
+        title: 'Há audiência, perícia ou prazo próximo?',
+        help: 'Escolha a opção que mais se aproxima.',
         type: 'single',
         required: true,
         icon: 'mdi-alarm',
         options: [
-          { label: 'Sim, nos próximos dias', value: 'dias' },
-          { label: 'Sim, nas próximas semanas', value: 'semanas' },
-          { label: 'Não que eu saiba', value: 'nao' },
-          { label: 'Não sei', value: 'nsei' },
+          {
+            label: 'Sim, nos próximos dias',
+            value: 'dias',
+          },
+          {
+            label: 'Sim, nas próximas semanas',
+            value: 'semanas',
+          },
+          {
+            label: 'Não que eu saiba',
+            value: 'nao',
+          },
         ],
       },
       {
         id: 'data_prazo',
-        label: 'Data da audiência ou do prazo',
+        label: 'Data',
         title: 'Você sabe a data?',
-        help: 'Se tiver a data, informe. Se não souber, pode deixar em branco.',
+        help: 'Se não souber, deixe em branco.',
         type: 'text',
-        placeholder: 'Ex.: 25/12 ou “em 10 dias”',
+        placeholder: 'Ex.: 25/01',
         required: false,
-        icon: 'mdi-calendar-alert',
-        showIf: { question: 'urgencia', is: ['dias', 'semanas'] },
+        icon: 'mdi-calendar',
+        showIf: {
+          question: 'urgencia',
+          is: [
+            'dias',
+            'semanas',
+          ],
+        },
       },
       {
         id: 'atendimento',
         label: 'Formato preferido',
         title: 'Como prefere ser atendido?',
-        help: 'O escritório atende em Itanhaém e também de forma online.',
+        help: 'Escolha a opção que mais se aproxima.',
         type: 'single',
         required: true,
         icon: 'mdi-video-outline',
         options: [
           'Online (WhatsApp ou vídeo)',
-          'Presencial em Itanhaém',
+          'Presencial em Pindamonhangaba',
           'Tanto faz',
+        ],
+      },
+      {
+        id: 'civel_tipo',
+        label: 'Assunto cível',
+        title: 'O que você precisa resolver?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-file-document-edit-outline',
+        showIf: {
+          question: 'area',
+          is: [
+            'civel',
+          ],
+        },
+        options: [
+          'Contrato',
+          'Cobrança ou dívida',
+          'Indenização',
+          'Problema com produto ou serviço',
+          'Outro / não sei',
         ],
       },
       {
         id: 'relato',
         label: 'Resumo do caso',
         title: 'Quer contar em poucas palavras a situação?',
-        help: 'Opcional. Um resumo curto já ajuda muito. Os detalhes ficam para a conversa.',
+        help: 'Opcional.',
         type: 'textarea',
-        placeholder: 'Ex.: Meu plano de saúde negou uma cirurgia indicada pelo meu médico...',
+        placeholder: 'Ex.: O INSS negou meu pedido...',
         required: false,
         icon: 'mdi-text-box-outline',
       },
       {
         id: 'telefone',
         label: 'Telefone para retorno',
-        title: 'Qual o melhor telefone para retorno?',
-        help: 'Com DDD. Usamos somente para responder a este contato.',
+        title: 'Qual o melhor telefone?',
+        help: 'Com DDD.',
         type: 'phone',
         placeholder: '(00) 00000-0000',
         required: true,
@@ -655,194 +610,226 @@ export const siteConfig = reactive({
       },
       {
         id: 'horario',
-        label: 'Melhor horário para contato',
-        title: 'Qual o melhor horário para falarmos com você?',
-        help: 'Assim a equipe retorna quando for mais conveniente para você.',
-        type: 'single',
-        required: true,
+        label: 'Melhor horário',
+        title: 'Qual o melhor horário para falarmos?',
         icon: 'mdi-clock-outline',
         options: [
-          'Manhã (8h às 12h)',
-          'Tarde (12h às 18h)',
-          'Noite (18h às 21h)',
+          'Manhã',
+          'Tarde',
+          'Noite',
           'Tanto faz',
         ],
+        type: 'single',
+        required: true,
+        help: 'Escolha a opção que mais se aproxima.',
       },
     ],
   },
-
-  // ─────────────────────────────────────────────────────────────────────────
-  // PRIVACIDADE (LGPD) E COOKIES
-  // analytics.enabled: true + ga4Id/metaPixelId → aparece o aviso de cookies.
-  // ─────────────────────────────────────────────────────────────────────────
+  // ──────────────────────────────────────────────────────────────────────
+  // PRIVACIDADE E COOKIES
+  // ──────────────────────────────────────────────────────────────────────
   privacy: {
     enabled: true,
-    lastUpdate: '01/12/2026',
-    controllerName: 'Benedito Ribeiro Dias Advocacia', // CONFIRMAR: razão social completa
-    document: 'OAB/SP 544.279', // CONFIRMAR: incluir CNPJ, se houver
-    contactEmail: '', // vazio: usa contact.email
+    lastUpdate: '22/12/2026',
+    controllerName: 'Nascimento Advocacia',
+    document: 'OAB/SP 217.591',
+    contactEmail: '',
     retentionNote: 'Mantemos as informações pelo tempo necessário para o atendimento solicitado e para cumprir obrigações legais e profissionais.',
   },
-
   analytics: {
-    enabled: false, // ligue quando houver ID próprio do cliente
-    ga4Id: '', // CONFIRMAR: ID do GA4 (G-XXXXXXXXXX)
+    enabled: false,
+    ga4Id: '',
     metaPixelId: '',
     bannerTitle: 'Sua privacidade',
     bannerText: 'Usamos cookies de medição para entender como o site é usado e melhorar o atendimento. Eles só são ativados se você aceitar.',
   },
-
-  // ─────────────────────────────────────────────────────────────────────────
-  // ARTIGOS (blog) → /blog e /blog/<slug>
-  // CONFIRMAR: o advogado deve revisar o artigo abaixo antes de publicar.
-  // ─────────────────────────────────────────────────────────────────────────
+  // ──────────────────────────────────────────────────────────────────────
+  // ARTIGOS (desligado)
+  // ──────────────────────────────────────────────────────────────────────
   blog: {
-    enabled: true,
+    enabled: false,
     title: 'Artigos',
     eyebrow: 'Informação jurídica',
-    description: 'Conteúdos informativos sobre Direito do Trabalho, Família, Civil, Penal e Saúde.',
-    showOnHome: true,
+    description: 'Conteúdos informativos sobre Direito Previdenciário, Trabalhista e Cível.',
+    showOnHome: false,
     disclaimer: 'Conteúdo informativo, de caráter geral. Não substitui a análise do caso por advogado(a).',
-    posts: [
-      {
-        slug: 'plano-de-saude-negou-procedimento-o-que-fazer',
-        title: 'Plano de saúde negou um procedimento? Primeiros passos',
-        excerpt: 'Guarde a negativa, peça o relatório médico e saiba o que reunir antes de procurar orientação jurídica.',
-        date: '2026-12-01',
-        category: 'Direito à saúde',
-        area: 'direito-a-saude',
-        readingTime: '2 min',
-        image: '',
-        body: [
-          { type: 'p', text: 'Receber a negativa de um exame, cirurgia ou medicamento indicado pelo médico gera insegurança. Alguns cuidados iniciais ajudam a organizar o caso.' },
-          { type: 'h2', text: 'O que fazer logo após a negativa' },
-          { type: 'ul', items: [
-            'Peça a negativa por escrito e anote o número de protocolo de todos os atendimentos;',
-            'Solicite ao médico um relatório detalhado, explicando a indicação do tratamento e a urgência;',
-            'Guarde o contrato ou a carteirinha do plano, além de conversas, e-mails e mensagens trocadas com a operadora;',
-            'Reúna laudos, exames e receitas que comprovem a necessidade do tratamento.',
-          ] },
-          { type: 'h2', text: 'Quando procurar orientação' },
-          { type: 'ul', items: [
-            'Quando houver urgência ou risco à saúde, procure orientação o quanto antes;',
-            'Se o tratamento for negado de forma repetida ou sem justificativa clara, uma análise individual indica as alternativas possíveis.',
-          ] },
-          { type: 'p', text: 'Cada caso tem particularidades. Uma análise individual indica o que pode ser feito, sem garantia de resultado.' },
-        ],
-      },
-    ],
+    posts: [],
   },
-
-  // ─────────────────────────────────────────────────────────────────────────
-  // CONVERSÃO (origem UTM na mensagem + botão fixo de WhatsApp por seção)
-  // ─────────────────────────────────────────────────────────────────────────
+  // ──────────────────────────────────────────────────────────────────────
+  // CONVERSÃO
+  // ──────────────────────────────────────────────────────────────────────
   conversion: {
     originInMessage: true,
     floatingWhatsapp: {
       enabled: true,
     },
     sectionMessages: {
-      areas: 'Olá! Estava vendo as áreas de atuação no site do Dr. Benedito Ribeiro Dias e gostaria de orientação.',
-      produtos: 'Olá! Vim pelo site do Dr. Benedito Ribeiro Dias e gostaria de saber mais.',
-      equipe: 'Olá! Conheci o escritório pelo site e gostaria de falar com o advogado.',
+      areas: 'Olá! Estava vendo as áreas de atuação no site e gostaria de orientação.',
+      produtos: 'Olá! Vim pelo site e gostaria de saber mais.',
+      equipe: 'Olá! Conheci o escritório pelo site e gostaria de agendar uma consulta.',
       artigos: 'Olá! Li os artigos do site e tenho uma dúvida sobre o meu caso.',
       avaliacoes: 'Olá! Vi as avaliações do escritório e gostaria de atendimento.',
       contato: 'Olá! Vim pela seção de contato do site e preciso de orientação jurídica.',
     },
   },
-
-  // As notas e avaliações são obtidas pelo servidor; nunca preencha notas fictícias.
-  // ATENÇÃO: desligado de propósito. O servidor de avaliações usa o perfil do Google
-  // configurado no ambiente; só ligue depois de conectar o perfil do novo cliente,
-  // para não exibir avaliações de outro escritório.
+  // ──────────────────────────────────────────────────────────────────────
+  // AVALIAÇÕES (ligar após conectar o perfil do cliente)
+  // ──────────────────────────────────────────────────────────────────────
   googleReviews: {
     enabled: false,
     showOnLinkBio: false,
     endpoint: '/api/google-reviews',
     title: 'Avaliações no Google',
-    description: 'Veja o que os clientes dizem sobre o atendimento do escritório.',
-    profileUrl: 'https://www.google.com/maps/search/?api=1&query=Benedito+Ribeiro+Dias+Advocacia+Itanhaem',
-    writeReviewUrl: '', // CONFIRMAR: link "escrever avaliação" do perfil do Google do escritório
+    description: 'Confira a opinião de quem já foi atendido por nosso escritório.',
+    profileUrl: 'https://www.google.com/maps/search/?api=1&query=Nascimento+Advocacia+Pindamonhangaba',
+    writeReviewUrl: '',
   },
-
+  // ──────────────────────────────────────────────────────────────────────
+  // SOBRE
+  // ──────────────────────────────────────────────────────────────────────
   about: {
-    title: 'Direito acessível, claro e próximo das pessoas',
-    photo: '/media/teste.jpg', // CONFIRMAR: trocar pela foto do escritório/advogado
-    photoAlt: 'Benedito Ribeiro Dias Advocacia',
-    text: 'Sou Benedito Ribeiro Dias, advogado com mais de 18 anos de experiência em gestão empresarial, contratos, licitações, negociação estratégica e consultoria corporativa. Minha trajetória em empresas de construção civil, segurança patrimonial, facilities e prestação de serviços me deu uma visão prática das relações entre empresas, trabalhadores e administração pública. Sou graduado em Direito pela ESAMC Santos, onde fui representante de turma por nove semestres consecutivos. Acredito que o Direito deve ser acessível, claro e próximo das pessoas, por isso transformo conhecimento jurídico em orientação prática, contribuindo para a proteção de direitos, a prevenção de conflitos e a tomada de decisões.',
-    subtitle: 'Trabalho, Família, Civil, Penal e Saúde com ética, transparência e soluções seguras.',
+    title: 'Por que escolher o Nascimento Advocacia?',
+    photo: '/media/Banner01.png',
+    photoAlt: 'Nascimento Advocacia',
+    text: 'Nossa atuação é pautada pela experiência, ética e compromisso em oferecer soluções jurídicas que atendam às suas necessidades específicas. Cada caso é analisado de forma individualizada. São 24 anos de atuação em Direito Previdenciário e Trabalhista, com abordagem consultiva e humanizada, atualização constante com inovação tecnológica, compromisso ético e gestão profissional, buscando agilidade e eficiência na resolução de questões.',
+    subtitle: 'Compromisso com a excelência profissional e atualização contínua.',
     cards: [
       {
+        icon: 'fa-solid fa-briefcase',
+        title: '24 anos de experiência',
+        desc: 'Mais de duas décadas em Direito Previdenciário e Trabalhista.',
+      },
+      {
         icon: 'fa-solid fa-handshake-angle',
-        title: 'Ética e transparência',
-        desc: 'Respeito e clareza em cada etapa do atendimento.',
+        title: 'Atendimento humanizado',
+        desc: 'Abordagem consultiva e soluções personalizadas.',
       },
       {
         icon: 'fa-solid fa-gavel',
-        title: 'Soluções seguras',
-        desc: 'Orientação responsável para proteger seus direitos e prevenir conflitos.',
+        title: 'Ética e gestão',
+        desc: 'Compromisso ético e gestão profissional.',
       },
       {
-        icon: 'fa-solid fa-briefcase',
-        title: 'Experiência prática',
-        desc: 'Mais de 18 anos em contratos, negociação e consultoria.',
-      },
-      {
-        icon: 'fa-solid fa-location-dot',
-        title: 'Itanhaém e região',
-        desc: 'Atendimento em Itanhaém, na Baixada Santista/SP.',
+        icon: 'fa-solid fa-lightbulb',
+        title: 'Inovação',
+        desc: 'Atualização constante, com pós-graduação em IA aplicada à advocacia.',
       },
     ],
   },
-
+  // ──────────────────────────────────────────────────────────────────────
+  // ÁREAS DE ATUAÇÃO
+  // ──────────────────────────────────────────────────────────────────────
   practiceAreas: [
     {
-      slug: 'direito-do-trabalho',
+      slug: 'concessao-de-beneficios',
       page: true,
-      title: 'Direito do trabalho',
-      description: 'Orientação para trabalhadores e empresas em questões trabalhistas, com clareza sobre direitos e deveres.',
-      icon: 'fa-solid fa-briefcase',
-      pageTitle: 'Advogado trabalhista em Itanhaém: direitos do trabalhador e orientação para empresas',
-      intro: 'As relações de trabalho envolvem regras e prazos importantes. O escritório analisa a sua situação, explica os direitos envolvidos e orienta os próximos passos com clareza.',
+      title: 'Concessão de benefícios',
+      description: 'Orientação completa para obtenção de benefícios assistenciais e previdenciários, com análise detalhada da sua situação.',
+      icon: 'fa-solid fa-file-circle-check',
+      pageTitle: 'Benefícios do INSS em Pindamonhangaba',
+      intro: 'A dúvida sobre a aprovação de um benefício gera ansiedade. O escritório analisa a sua situação e a documentação antes de definir o caminho.',
       topics: [
-        'Orientação em demissões e verbas rescisórias',
-        'Horas extras, adicionais e verbas não pagas',
-        'Reconhecimento de vínculo de emprego',
-        'Orientação preventiva para empresas',
+        'Aposentadorias, incluindo a especial',
+        'Benefícios por incapacidade',
+        'Pensão por morte',
+        'Benefícios assistenciais (BPC/LOAS)',
       ],
       faq: [
         {
-          question: 'O escritório atende trabalhadores e empresas?',
-          answer: 'Sim. A análise considera o lado de quem procura o escritório, com orientação adequada a cada situação.',
+          question: 'Preciso de documentos para a análise?',
+          answer: 'Sim. Em geral, documento com foto, CPF, carteira de trabalho e extrato CNIS.',
         },
         {
-          question: 'Existe prazo para reclamar direitos trabalhistas?',
-          answer: 'Sim, existem prazos previstos em lei. Por isso, quanto antes a situação for analisada, melhor. Cada caso exige avaliação individual.',
+          question: 'Como sei a qual benefício tenho direito?',
+          answer: 'Depende do histórico de contribuições, da idade e da situação de cada pessoa. O escritório faz essa análise individualmente.',
+        },
+        {
+          question: 'O escritório trata de benefícios assistenciais?',
+          answer: 'Sim. A atuação abrange benefícios previdenciários e assistenciais.',
         },
       ],
     },
     {
-      slug: 'direito-de-familia',
+      slug: 'revisao-de-beneficios',
       page: true,
-      title: 'Direito de família',
-      description: 'Atuação cuidadosa em divórcio, pensão, guarda e inventário, com escuta atenta e linguagem clara.',
-      icon: 'fa-solid fa-people-roof',
-      pageTitle: 'Advogado de família em Itanhaém: divórcio, pensão, guarda e inventário',
-      intro: 'Questões de família são sensíveis e exigem cuidado. O escritório ouve o caso com atenção e busca soluções seguras, priorizando o diálogo sempre que possível.',
+      title: 'Revisão de benefícios',
+      description: 'Avaliação técnica para revisão de aposentadorias e benefícios, em busca dos seus direitos.',
+      icon: 'fa-solid fa-magnifying-glass-chart',
+      pageTitle: 'Revisão de aposentadoria e planejamento previdenciário',
+      intro: 'Revisões e planejamento previdenciário requerem análise técnica e estratégica.',
       topics: [
-        'Divórcio e dissolução de união estável',
-        'Pensão alimentícia',
-        'Guarda e convivência',
-        'Inventário e partilha de bens',
+        'Revisão de aposentadorias',
+        'Revisão de outros benefícios',
+        'Planejamento previdenciário',
       ],
       faq: [
         {
-          question: 'É possível resolver questões de família sem processo longo?',
-          answer: 'Em muitos casos, sim, quando há acordo entre as partes. O advogado analisa qual caminho é adequado a cada situação.',
+          question: 'Toda aposentadoria pode ser revisada?',
+          answer: 'Não. É preciso analisar o caso, os prazos e se a revisão é vantajosa.',
         },
         {
-          question: 'O escritório garante o resultado?',
-          answer: 'Não. Nenhum advogado pode garantir resultado. A decisão final cabe às partes, em caso de acordo, ou ao juízo.',
+          question: 'O que é planejamento previdenciário?',
+          answer: 'É a análise do histórico de contribuições para entender as opções de aposentadoria antes de fazer o pedido.',
+        },
+        {
+          question: 'Trabalhei em atividade especial. Isso faz diferença?',
+          answer: 'Pode fazer. É preciso analisar os períodos e os documentos, como o PPP.',
+        },
+      ],
+    },
+    {
+      slug: 'recursos-e-acoes-judiciais',
+      page: true,
+      title: 'Recursos e ações judiciais',
+      description: 'Acompanhamento estratégico em processos administrativos e judiciais junto ao INSS.',
+      icon: 'fa-solid fa-scale-balanced',
+      pageTitle: 'Benefício negado pelo INSS: recursos e ações judiciais',
+      intro: 'A negativa de um benefício pode comprometer o sustento da família e exige orientação especializada.',
+      topics: [
+        'Recurso administrativo',
+        'Ação judicial',
+        'Acompanhamento de prazos e perícias',
+      ],
+      faq: [
+        {
+          question: 'O INSS negou meu pedido. E agora?',
+          answer: 'Guarde a carta de indeferimento e procure orientação logo, pois há prazos.',
+        },
+        {
+          question: 'Preciso recorrer no INSS antes de entrar com ação?',
+          answer: 'Depende do caso. A advogada avalia o caminho adequado.',
+        },
+        {
+          question: 'O escritório garante a concessão?',
+          answer: 'Não. Nenhum advogado pode garantir resultado.',
+        },
+      ],
+    },
+    {
+      slug: 'consultoria-trabalhista',
+      page: true,
+      title: 'Consultoria trabalhista',
+      description: 'Assessoria em questões trabalhistas, com foco na proteção dos seus direitos como trabalhador.',
+      icon: 'fa-solid fa-briefcase',
+      pageTitle: 'Advogado trabalhista em Pindamonhangaba',
+      intro: 'As relações de trabalho envolvem regras e prazos importantes. O escritório explica seus direitos e os próximos passos.',
+      topics: [
+        'Demissões e verbas rescisórias',
+        'Horas extras e adicionais',
+        'Reconhecimento de vínculo',
+      ],
+      faq: [
+        {
+          question: 'Existe prazo para reclamar direitos trabalhistas?',
+          answer: 'Sim, há prazos previstos em lei. Quanto antes a situação for analisada, melhor.',
+        },
+        {
+          question: 'Quais documentos devo reunir?',
+          answer: 'Carteira de trabalho, holerites, extrato do FGTS, termo de rescisão e conversas relacionadas ao caso.',
+        },
+        {
+          question: 'Posso buscar orientação ainda empregado?',
+          answer: 'Sim. A orientação pode ser feita antes de qualquer decisão.',
         },
       ],
     },
@@ -850,209 +837,141 @@ export const siteConfig = reactive({
       slug: 'direito-civil',
       page: true,
       title: 'Direito civil',
-      description: 'Contratos, cobranças, indenizações e demais questões do dia a dia, com orientação prática e segura.',
+      description: 'Orientação em contratos, cobranças, indenizações e outras questões cíveis.',
       icon: 'fa-solid fa-file-contract',
-      pageTitle: 'Advogado cível em Itanhaém: contratos, cobranças e indenizações',
-      intro: 'Contratos e relações do dia a dia podem gerar dúvidas e conflitos. O escritório analisa a situação, orienta com clareza e atua para prevenir ou resolver o problema.',
+      pageTitle: 'Advogada cível em Pindamonhangaba',
+      intro: 'A advogada analisa cada situação de forma individualizada e orienta sobre os próximos passos.',
       topics: [
-        'Análise e revisão de contratos',
+        'Contratos',
         'Cobranças e dívidas',
         'Indenizações',
-        'Questões de consumo, imóveis e locação',
+        'Relações de consumo',
       ],
       faq: [
         {
-          question: 'Vale a pena revisar um contrato antes de assinar?',
-          answer: 'Sim. A análise prévia ajuda a identificar cláusulas que podem trazer riscos e evita conflitos futuros.',
-        },
-        {
-          question: 'Quais documentos devo levar?',
-          answer: 'Em geral, o contrato, comprovantes de pagamento, conversas e notificações recebidas. A equipe orienta conforme o caso.',
+          question: 'Quais documentos devo reunir?',
+          answer: 'Contratos, comprovantes de pagamento, conversas e notificações relacionadas ao caso.',
         },
       ],
     },
     {
-      slug: 'direito-penal',
-      page: true,
-      title: 'Direito penal',
-      description: 'Defesa técnica em inquérito e processo criminal, com escuta atenta e acompanhamento em cada etapa.',
-      icon: 'fa-solid fa-scale-balanced',
-      pageTitle: 'Advogado criminalista em Itanhaém: defesa em inquérito e processo penal',
-      intro: 'Quando alguém é investigado ou acusado, orientação rápida e defesa técnica fazem diferença. O escritório ouve o caso com atenção e acompanha cada etapa.',
-      topics: [
-        'Orientação em inquérito policial',
-        'Defesa em processo criminal',
-        'Acompanhamento de audiências e prazos',
-        'Orientação a familiares de pessoas investigadas ou presas',
-      ],
-      faq: [
-        {
-          question: 'Quando devo procurar um advogado criminalista?',
-          answer: 'O quanto antes: ao receber uma intimação, ser chamado em uma delegacia ou saber de uma investigação. Quanto mais cedo, mais opções de defesa.',
-        },
-        {
-          question: 'O escritório garante o resultado do processo?',
-          answer: 'Não. O escritório atua com defesa técnica e transparência, mas o resultado depende das provas e da decisão da Justiça.',
-        },
-      ],
-    },
-    {
-      slug: 'direito-a-saude',
-      page: true,
-      title: 'Direito à saúde',
-      description: 'Orientação em negativas de planos de saúde e no acesso a medicamentos e tratamentos.',
-      icon: 'fa-solid fa-heart-pulse',
-      pageTitle: 'Advogado de saúde em Itanhaém: planos de saúde, medicamentos e tratamentos',
-      intro: 'Quando um tratamento é negado ou demora, cada dia importa. O escritório analisa a documentação médica e orienta sobre as alternativas disponíveis.',
-      topics: [
-        'Negativa de procedimentos, exames e cirurgias por planos de saúde',
-        'Acesso a medicamentos e tratamentos',
-        'Reajuste e cancelamento de planos',
-        'Orientação sobre atendimento pelo SUS',
-      ],
-      faq: [
-        {
-          question: 'O que devo guardar quando o plano nega um tratamento?',
-          answer: 'A negativa (de preferência por escrito), protocolos, relatório médico, exames e o contrato ou carteirinha do plano.',
-        },
-        {
-          question: 'O escritório garante a autorização do tratamento?',
-          answer: 'Não. Nenhum advogado pode garantir resultado. O escritório analisa o caso e atua com defesa técnica; a decisão cabe ao juízo ou ao órgão responsável.',
-        },
-      ],
-    },
-    {
-      slug: 'consultoria-juridica',
-      page: true,
-      title: 'Consultoria e contratos',
-      description: 'Consultoria em contratos, licitações e negociação estratégica, com visão prática de gestão empresarial.',
-      icon: 'fa-solid fa-lightbulb',
-      pageTitle: 'Consultoria jurídica e contratos em Itanhaém e Baixada Santista',
-      intro: 'Com mais de 18 anos de experiência em gestão, contratos e licitações, o escritório orienta pessoas e empresas a decidir com segurança e prevenir conflitos.',
-      topics: [
-        'Avaliação jurídica inicial',
-        'Consultoria em contratos e negociação',
-        'Orientação em licitações',
-        'Consultoria preventiva para empresas',
-      ],
-      faq: [
-        {
-          question: 'Para quem serve a consultoria?',
-          answer: 'Para pessoas e empresas que querem entender seus direitos, analisar um contrato ou definir a melhor estratégia antes de agir.',
-        },
-        {
-          question: 'A primeira avaliação é gratuita?',
-          answer: 'Confirme as condições atuais pelo WhatsApp.', // CONFIRMAR
-        },
-      ],
-    },
-    {
-      slug: 'escritorio-itanhaem',
+      slug: 'escritorio-pindamonhangaba',
       page: false,
-      title: 'Escritório em Itanhaém',
-      description: 'Atendimento presencial na Avenida Condessa de Vimieiro, 1000, sala 1, Centro, Itanhaém/SP.', // CONFIRMAR: endereço provisório
+      title: 'Escritório em Pindamonhangaba',
+      description: 'Atendimento presencial na Rua Ignacio Henrique Romeiro, 74, Chácara da Galega, Pindamonhangaba/SP.',
       icon: 'fa-solid fa-building',
     },
   ],
-
+  // ──────────────────────────────────────────────────────────────────────
+  // COMO FUNCIONA O ATENDIMENTO
+  // ──────────────────────────────────────────────────────────────────────
   serviceJourney: [
     {
       icon: 'mdi-message-text-outline',
-      title: 'Primeiro contato',
-      text: 'Fale com o escritório pelo WhatsApp ou responda ao questionário do site e conte a sua situação.',
+      title: 'Contato inicial',
+      text: 'Entre em contato via WhatsApp, telefone ou e-mail para agendar sua consulta.',
     },
     {
       icon: 'mdi-account-search-outline',
-      title: 'Análise do caso',
-      text: 'O advogado analisa documentos e prazos para entender a situação e as possibilidades de atuação.',
+      title: 'Diagnóstico preliminar',
+      text: 'Análise detalhada da sua situação e documentação para compreender suas necessidades.',
     },
     {
       icon: 'mdi-file-sign',
-      title: 'Orientação e atuação',
-      text: 'Você recebe orientação clara sobre os próximos passos e o escritório atua nos pedidos e defesas necessários.',
+      title: 'Estratégia personalizada',
+      text: 'Desenvolvimento de plano de ação jurídico adaptado ao seu caso.',
+    },
+    {
+      icon: 'mdi-progress-check',
+      title: 'Acompanhamento contínuo',
+      text: 'Suporte durante todo o processo, mantendo você sempre informado.',
     },
   ],
-
+  // ──────────────────────────────────────────────────────────────────────
+  // PERGUNTAS FREQUENTES
+  // ──────────────────────────────────────────────────────────────────────
   faq: [
     {
-      question: 'Quais serviços o escritório oferece?',
-      answer: 'O escritório atua em Direito do Trabalho, Família, Civil, Penal e Saúde, além de consultoria em contratos e negociação.',
+      question: 'Como agendar uma consulta?',
+      answer: 'Pelo WhatsApp (12) 99779-3605, telefone (12) 3645-5761 ou e-mail cinthya@adv.oabsp.org.br.',
     },
     {
-      question: 'Onde fica o escritório?',
-      answer: 'Avenida Condessa de Vimieiro, 1000, sala 1, Centro, Itanhaém/SP, na Baixada Santista.', // CONFIRMAR: endereço provisório
+      question: 'Quais são as principais áreas de atuação?',
+      answer: 'Direito Previdenciário, Trabalhista e Cível.',
+    },
+    {
+      question: 'Qual é o tempo médio de uma consultoria?',
+      answer: 'Varia conforme o caso. Confirme pelo WhatsApp.',
+    },
+    {
+      question: 'O escritório atua em processos administrativos e judiciais?',
+      answer: 'Sim, com acompanhamento em processos administrativos e judiciais junto ao INSS.',
     },
     {
       question: 'O escritório atende online?',
-      answer: 'Sim, o atendimento pode começar pelo WhatsApp, e o escritório também atende presencialmente em Itanhaém.', // CONFIRMAR: abrangência do atendimento online
+      answer: 'Sim, atendemos online em todo o Brasil.',
     },
     {
-      question: 'O plano de saúde negou um tratamento. O que devo fazer?',
-      answer: 'Guarde a negativa, os protocolos e o relatório médico, e procure orientação o quanto antes, principalmente se houver urgência.',
+      question: 'Onde está localizado o escritório?',
+      answer: 'Rua Ignacio Henrique Romeiro, 74, Chácara da Galega, Pindamonhangaba/SP, CEP 12422-120.',
     },
     {
-      question: 'O escritório atua em questões de divórcio e pensão?',
-      answer: 'Sim. O escritório atua em Direito de Família, incluindo divórcio, pensão alimentícia, guarda e inventário. Cada caso exige análise individual.',
+      question: 'Há quanto tempo o escritório atua?',
+      answer: 'São 24 anos de atuação em Direito Previdenciário e Trabalhista.',
     },
     {
-      question: 'O escritório atua em processos criminais?',
-      answer: 'Sim. O escritório atua em Direito Penal, com orientação em inquérito e defesa em processo criminal. Cada caso exige análise individual.',
+      question: 'O que fazer se o INSS negar meu benefício?',
+      answer: 'Guarde a carta de indeferimento e procure orientação o quanto antes para verificar os prazos.',
     },
     {
-      question: 'O escritório atende trabalhadores e empresas?',
-      answer: 'Sim. Na área trabalhista, o escritório orienta tanto trabalhadores quanto empresas, conforme a situação.',
+      question: 'O escritório faz revisão de aposentadoria?',
+      answer: 'Sim, com avaliação técnica de aposentadorias e outros benefícios.',
     },
     {
-      question: 'Quais documentos devo reunir para a primeira conversa?',
-      answer: 'Documento de identificação, um resumo da situação com datas importantes e qualquer documento que você já tenha sobre o assunto. A equipe orienta o restante.',
-    },
-    {
-      question: 'Um familiar pode procurar o escritório em meu nome?',
-      answer: 'Sim, o atendimento pode ser iniciado por um familiar. A atuação formal no caso exige procuração da própria pessoa, e a equipe orienta como providenciá-la.',
+      question: 'Como funciona o atendimento?',
+      answer: 'Contato inicial, diagnóstico preliminar, estratégia personalizada e acompanhamento contínuo.',
     },
     {
       question: 'O escritório garante o resultado?',
-      answer: 'Não. Nenhum advogado pode garantir resultado. O escritório analisa o caso, orienta com transparência e atua com defesa técnica; a decisão cabe ao juízo ou ao órgão responsável.',
-    },
-    {
-      question: 'Minhas respostas do questionário ficam guardadas no site?',
-      answer: 'Não. As respostas são montadas no seu aparelho e enviadas pelo WhatsApp somente quando você toca no botão de envio. Detalhes estão na Política de Privacidade.',
+      answer: 'Não. Nenhum advogado pode garantir resultado.',
     },
   ],
-
+  // ──────────────────────────────────────────────────────────────────────
+  // EQUIPE (CONFIRMAR nome e foto)
+  // ──────────────────────────────────────────────────────────────────────
   team: [
     {
-      name: 'Benedito Ribeiro Dias',
-      role: 'Advogado | OAB/SP 544.279',
-      description: 'Advogado com mais de 18 anos de experiência em gestão empresarial, contratos, licitações e consultoria. Graduado em Direito pela ESAMC Santos, atua com ética, transparência e foco em soluções seguras.',
-      photo: '/IMGADV/5.jpg', // CONFIRMAR: trocar pela foto do Dr. Benedito
-      instagram: '', // CONFIRMAR
+      name: 'Cinthya Nascimento',
+      role: 'Advogada | OAB/SP 217.591',
+      description: 'Especialista nas áreas previdenciária (INSS), trabalhista e cível, com 24 anos de atuação em Direito Previdenciário e Trabalhista.',
+      photo: '/IMGADV/10.jpg',
+      instagram: '',
       linkedin: '',
     },
-
-   
   ],
-
-  // Adicione apenas depoimentos reais e autorizados.
   testimonials: [],
-
+  // ──────────────────────────────────────────────────────────────────────
+  // SEO (CONFIRMAR domínio e imagem)
+  // ──────────────────────────────────────────────────────────────────────
   seo: {
-    title: 'Benedito Ribeiro Dias Advocacia | Trabalho, Família, Civil, Penal e Saúde em Itanhaém',
-    description: 'Advogado em Itanhaém, Baixada Santista. Direito do Trabalho, Família, Civil, Penal e Saúde, com ética, transparência e orientação clara. OAB/SP 544.279.',
-    // Endereço público do site (https://www.seudominio.com.br), sem barra no final.
-    // Necessário para a imagem de compartilhamento, canonical e sitemap.xml.
-    siteUrl: '', // CONFIRMAR: domínio do novo cliente
-    ogImage: '/og-image.jpg', // CONFIRMAR: trocar pela imagem de compartilhamento do novo cliente
-    ogImageAlt: 'Benedito Ribeiro Dias Advocacia · Trabalho, Família, Civil, Penal e Saúde',
+    title: 'Nascimento Advocacia | Previdenciário, Trabalhista e Cível em Pindamonhangaba',
+    description: 'Escritório em Pindamonhangaba com 24 anos de experiência em Direito Previdenciário e Trabalhista no Vale do Paraíba. Atendimento online em todo o Brasil. OAB/SP 217.591.',
+    siteUrl: '',
+    ogImage: '/ogs.png',
+    ogImageAlt: 'Nascimento Advocacia · Previdenciário, Trabalhista e Cível',
   },
-
   whatsappWidget: {
     messages: [
-      'Dúvidas sobre trabalho, família, contratos, processo criminal ou plano de saúde? Fale com o Dr. Benedito.',
-      'Ética, transparência e orientação jurídica clara em Itanhaém e região.',
+      'Dúvidas sobre aposentadoria, benefício negado ou questões trabalhistas? Fale com o escritório.',
+      '24 anos de experiência no Vale do Paraíba.',
     ],
-    firstDelay: 12_000,
-    interval: 60_000,
+    firstDelay: 12000,
+    interval: 60000,
+  },
+  legalNotice: {
+    disclaimer: 'Este site tem caráter meramente informativo e não constitui consultoria jurídica. O conteúdo aqui apresentado não substitui a análise individualizada de cada caso por profissional habilitado.',
+    ethics: 'Este escritório atua em conformidade com o Código de Ética e Disciplina da OAB e o Provimento 205/2021, que regulamenta a publicidade advocatícia.',
+    copyright: '© 2026 Nascimento Advocacia. Todos os direitos reservados.',
   },
 })
 
